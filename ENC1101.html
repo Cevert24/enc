@@ -1,0 +1,919 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>College Shouldn't Cost Your Health</title>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600;700&family=Oswald:wght@500;700&display=swap" rel="stylesheet"/>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Open Sans', sans-serif;
+    background: #f0f0f0;
+    color: #333;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ── TOPBAR ── */
+  .topbar {
+    background: #1a1a1a;
+    padding: 0.4rem 0;
+    text-align: center;
+    font-size: 0.75rem;
+    color: #999;
+    letter-spacing: 0.05em;
+  }
+
+  /* ── NAV ── */
+  nav {
+    background: #fff;
+    border-bottom: 3px solid #3a7d5c;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+
+  .nav-inner {
+    max-width: 980px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 0.75rem 1.5rem;
+  }
+
+  .site-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: #3a7d5c;
+    text-decoration: none;
+    letter-spacing: 0.03em;
+    cursor: pointer;
+  }
+
+  .nav-links {
+    list-style: none;
+    display: flex;
+    gap: 0;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 0.5rem 0.95rem;
+    font-size: 0.8rem;
+    font-weight: 700;
+    color: #555;
+    text-decoration: none;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 3px solid transparent;
+    transition: color 0.2s, border-color 0.2s;
+    cursor: pointer;
+  }
+
+  .nav-links li a:hover,
+  .nav-links li a.active {
+    color: #3a7d5c;
+    border-bottom-color: #3a7d5c;
+  }
+
+  /* ── PAGES ── */
+  .page {
+    display: none;
+    flex: 1;
+  }
+
+  .page.active {
+    display: block;
+  }
+
+  /* ── CONTENT WRAPPER ── */
+  .content-wrap {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 30px 1.5rem 50px;
+  }
+
+  /* ── HERO BANNER ── */
+  .hero-banner {
+    position: relative;
+    width: 100%;
+    height: 480px;
+    overflow: hidden;
+  }
+
+  .hero-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 40%;
+    display: block;
+    filter: brightness(0.52);
+  }
+
+  .hero-overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem;
+    color: white;
+  }
+
+  .hero-overlay h1 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(2rem, 5vw, 3.8rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    line-height: 1.15;
+    text-shadow: 0 2px 14px rgba(0,0,0,0.6);
+    margin-bottom: 1rem;
+  }
+
+  .hero-overlay p {
+    font-size: 1.05rem;
+    max-width: 580px;
+    opacity: 0.92;
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+    text-shadow: 0 1px 6px rgba(0,0,0,0.4);
+  }
+
+  .hero-btn {
+    background: #3a7d5c;
+    color: white;
+    padding: 0.8rem 2.2rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border-radius: 3px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .hero-btn:hover { background: #2d6147; }
+
+  /* ── STATS STRIP ── */
+  .stats-strip {
+    background: #3a7d5c;
+    color: white;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .stat-block {
+    text-align: center;
+    padding: 1.5rem 2.8rem;
+    border-right: 1px solid rgba(255,255,255,0.15);
+  }
+  .stat-block:last-child { border-right: none; }
+
+  .stat-number {
+    font-family: 'Oswald', sans-serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    line-height: 1;
+  }
+
+  .stat-text {
+    font-size: 0.72rem;
+    opacity: 0.8;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-top: 0.3rem;
+    max-width: 130px;
+  }
+
+  /* ── INTRO CARDS (Home page) ── */
+  .home-intro {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 30px;
+  }
+
+  .intro-card {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-top: 4px solid #3a7d5c;
+    border-radius: 3px;
+    padding: 1.75rem 1.4rem;
+    text-align: center;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    cursor: pointer;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .intro-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 18px rgba(0,0,0,0.1);
+  }
+
+  .intro-card .ic-icon { font-size: 2.4rem; margin-bottom: 0.75rem; display: block; }
+
+  .intro-card h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #222;
+    letter-spacing: 0.04em;
+    margin-bottom: 0.5rem;
+  }
+
+  .intro-card p { font-size: 0.88rem; color: #666; line-height: 1.65; margin: 0; }
+
+  .intro-card .ic-link {
+    display: inline-block;
+    margin-top: 1rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #3a7d5c;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    text-decoration: none;
+  }
+
+  /* ── CONTENT BLOCK ── */
+  .content-block {
+    background: #fff;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    overflow: hidden;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+    margin-bottom: 24px;
+  }
+
+  .block-header {
+    background: #3a7d5c;
+    color: white;
+    padding: 0.9rem 1.75rem;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+  }
+
+  .block-body { padding: 2rem 1.75rem; }
+
+  /* ── TYPOGRAPHY ── */
+  .section-title {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #222;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.4rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 3px solid #3a7d5c;
+    display: inline-block;
+  }
+
+  .section-sub {
+    font-size: 0.82rem;
+    color: #888;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 1.25rem;
+    font-weight: 600;
+  }
+
+  p { line-height: 1.8; color: #444; margin-bottom: 1rem; }
+  p:last-child { margin-bottom: 0; }
+
+  /* ── PAGE BANNER (inner pages) ── */
+  .page-banner {
+    position: relative;
+    width: 100%;
+    height: 260px;
+    overflow: hidden;
+  }
+
+  .page-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 35%;
+    filter: brightness(0.5);
+    display: block;
+  }
+
+  .page-banner .pb-text {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 2rem 4rem;
+    color: white;
+  }
+
+  .page-banner .pb-text h2 {
+    font-family: 'Oswald', sans-serif;
+    font-size: clamp(1.8rem, 4vw, 3rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.5);
+    margin-bottom: 0.4rem;
+  }
+
+  .page-banner .pb-text p {
+    font-size: 0.98rem;
+    opacity: 0.88;
+    color: white;
+    text-shadow: 0 1px 5px rgba(0,0,0,0.4);
+    margin: 0;
+    max-width: 500px;
+  }
+
+  /* ── TWO COL ── */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  .two-col img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+  }
+
+  /* ── CALLOUT ── */
+  .callout {
+    background: #edf6f1;
+    border-left: 5px solid #3a7d5c;
+    padding: 1rem 1.4rem;
+    border-radius: 0 4px 4px 0;
+    margin: 1.25rem 0;
+  }
+  .callout p { font-style: italic; color: #2d6147; margin: 0; font-size: 0.97rem; }
+
+  /* ── IMG ROW ── */
+  .img-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 12px;
+    margin: 1.5rem 0;
+  }
+
+  .img-row img {
+    width: 100%;
+    height: 175px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+  }
+
+  /* ── CONSEQUENCE LIST ── */
+  .con-list { list-style: none; margin: 0.75rem 0; }
+
+  .con-list li {
+    display: flex;
+    gap: 0.85rem;
+    align-items: flex-start;
+    padding: 0.75rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.95rem;
+    color: #444;
+    line-height: 1.65;
+  }
+  .con-list li:last-child { border-bottom: none; }
+  .con-list li .ico { font-size: 1.25rem; flex-shrink: 0; margin-top: 1px; }
+
+  /* ── THREE CARDS ── */
+  .three-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.25rem;
+    margin-top: 1.5rem;
+  }
+
+  .card {
+    background: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-top: 4px solid #c0392b;
+    border-radius: 3px;
+    padding: 1.4rem 1.2rem;
+    text-align: center;
+  }
+
+  .card .card-icon { font-size: 2rem; margin-bottom: 0.65rem; display: block; }
+  .card h3 { font-family: 'Oswald', sans-serif; font-size: 0.95rem; font-weight: 700; text-transform: uppercase; color: #c0392b; margin-bottom: 0.45rem; letter-spacing: 0.04em; }
+  .card p { font-size: 0.86rem; line-height: 1.65; color: #555; margin: 0; }
+
+  /* ── SOLUTION ITEMS ── */
+  .sol-item {
+    display: flex;
+    gap: 1.25rem;
+    align-items: flex-start;
+    padding: 1.25rem 0;
+    border-bottom: 1px solid #eee;
+  }
+  .sol-item:last-child { border-bottom: none; }
+
+  .sol-num {
+    background: #3a7d5c;
+    color: white;
+    font-family: 'Oswald', sans-serif;
+    font-size: 1.1rem;
+    font-weight: 700;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-top: 2px;
+  }
+
+  .sol-text h3 {
+    font-family: 'Oswald', sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    color: #222;
+    letter-spacing: 0.03em;
+    margin-bottom: 0.35rem;
+  }
+
+  .sol-text p { font-size: 0.92rem; margin: 0; }
+
+  /* ── SOLUTION IMAGE ROW ── */
+  .sol-img-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin: 1.5rem 0;
+  }
+  .sol-img-row img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 3px;
+    border: 1px solid #ddd;
+  }
+
+  /* ── HR ── */
+  hr { border: none; border-top: 1px solid #e5e5e5; margin: 1.25rem 0; }
+
+  /* ── REFERENCES ── */
+  .ref-list { list-style: none; counter-reset: refs; }
+  .ref-list li {
+    counter-increment: refs;
+    display: flex;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid #eee;
+    font-size: 0.87rem;
+    line-height: 1.65;
+    color: #444;
+    align-items: flex-start;
+  }
+  .ref-list li:last-child { border-bottom: none; }
+  .ref-list li::before {
+    content: counter(refs) ".";
+    font-weight: 700;
+    color: #3a7d5c;
+    flex-shrink: 0;
+    min-width: 22px;
+    font-size: 0.85rem;
+    margin-top: 1px;
+  }
+  .ref-list li a { color: #3a7d5c; }
+  .ref-list li a:hover { text-decoration: underline; }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #222;
+    color: #aaa;
+    text-align: center;
+    padding: 1.75rem 1rem;
+    font-size: 0.8rem;
+    line-height: 1.9;
+    margin-top: auto;
+  }
+  footer strong { color: #fff; }
+
+  /* ── BREADCRUMB ── */
+  .breadcrumb {
+    font-size: 0.78rem;
+    color: #888;
+    padding: 0.6rem 0 0;
+    margin-bottom: -8px;
+  }
+  .breadcrumb span { color: #3a7d5c; font-weight: 700; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 700px) {
+    .nav-links { display: none; }
+    .home-intro, .three-cards { grid-template-columns: 1fr; }
+    .two-col, .img-row, .sol-img-row { grid-template-columns: 1fr; }
+    .page-banner .pb-text { padding: 1.5rem 1.5rem; }
+    .stat-block { padding: 1.1rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- TOPBAR -->
+<div class="topbar">Campus Health Advocacy Project &nbsp;|&nbsp; Substance Use Education &nbsp;|&nbsp; Advocating for Real Change</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <span class="site-title" onclick="showPage('home')">🎓 Campus Health Matters</span>
+    <ul class="nav-links">
+      <li><a onclick="showPage('home')" data-page="home" class="active">Home</a></li>
+      <li><a onclick="showPage('about')" data-page="about">About</a></li>
+      <li><a onclick="showPage('problem')" data-page="problem">The Problem</a></li>
+      <li><a onclick="showPage('fails')" data-page="fails">Why It Fails</a></li>
+      <li><a onclick="showPage('solution')" data-page="solution">Solutions</a></li>
+      <li><a onclick="showPage('references')" data-page="references">References</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ════════════════════════════════════════
+     PAGE: HOME
+════════════════════════════════════════ -->
+<div id="page-home" class="page active">
+
+  <div class="hero-banner">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDE0MDAgNTAwIj4KICA8ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9InNreSIgeDE9IjAiIHkxPSIwIiB4Mj0iMCIgeTI9IjEiPjxzdG9wIG9mZnNldD0iMCUiIHN0b3AtY29sb3I9IiM4N0NFRUIiLz48c3RvcCBvZmZzZXQ9IjEwMCUiIHN0b3AtY29sb3I9IiNkNGVhZjciLz48L2xpbmVhckdyYWRpZW50PgogIDxsaW5lYXJHcmFkaWVudCBpZD0iZ3Jhc3MiIHgxPSIwIiB5MT0iMCIgeDI9IjAiIHkyPSIxIj48c3RvcCBvZmZzZXQ9IjAlIiBzdG9wLWNvbG9yPSIjNGE3YzU5Ii8+PHN0b3Agb2Zmc2V0PSIxMDAlIiBzdG9wLWNvbG9yPSIjMmQ1YTNkIi8+PC9saW5lYXJHcmFkaWVudD48L2RlZnM+CiAgPHJlY3Qgd2lkdGg9IjE0MDAiIGhlaWdodD0iNTAwIiBmaWxsPSJ1cmwoI3NreSkiLz4KICA8cmVjdCB5PSIzNDAiIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjE2MCIgZmlsbD0idXJsKCNncmFzcykiLz4KICA8IS0tIE1haW4gYnVpbGRpbmcgLS0+CiAgPHJlY3QgeD0iMzUwIiB5PSI3NSIgd2lkdGg9IjcwMCIgaGVpZ2h0PSIyNjUiIGZpbGw9IiM4QjY5MTQiIHJ4PSIyIi8+CiAgPHJlY3QgeD0iMzc4IiB5PSI5MCIgd2lkdGg9IjY0NCIgaGVpZ2h0PSIyMzUiIGZpbGw9IiNBMDc4M0MiLz4KICA8IS0tIFRvd2VycyAtLT4KICA8cmVjdCB4PSIzNzgiIHk9IjQwIiB3aWR0aD0iMTQwIiBoZWlnaHQ9IjMwMCIgZmlsbD0iIzhCNjkxNCIvPgogIDxyZWN0IHg9Ijg4MiIgeT0iNDAiIHdpZHRoPSIxNDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjOEI2OTE0Ii8+CiAgPCEtLSBBcmNoIGVudHJ5IC0tPgogIDxyZWN0IHg9IjYxNiIgeT0iMjI1IiB3aWR0aD0iMTY4IiBoZWlnaHQ9IjExNSIgZmlsbD0iIzVhM2UxYiIgcng9IjQiLz4KICA8ZWxsaXBzZSBjeD0iNzAwIiBjeT0iMjI1IiByeD0iODQiIHJ5PSIzMCIgZmlsbD0iIzVhM2UxYiIvPgogIDwhLS0gV2luZG93cyAtLT4KICA8cmVjdCB4PSI0MDYiIHk9IjEyNSIgd2lkdGg9IjcwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZDRlYWY3IiByeD0iMiIvPjxyZWN0IHg9IjUxOCIgeT0iMTI1IiB3aWR0aD0iNzAiIGhlaWdodD0iNTAiIGZpbGw9IiNkNGVhZjciIHJ4PSIyIi8+PHJlY3QgeD0iNjI5IiB5PSIxMjUiIHdpZHRoPSI3MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2Q0ZWFmNyIgcng9IjIiLz48cmVjdCB4PSI3NDIiIHk9IjEyNSIgd2lkdGg9IjcwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZDRlYWY3IiByeD0iMiIvPjxyZWN0IHg9Ijg1NCIgeT0iMTI1IiB3aWR0aD0iNzAiIGhlaWdodD0iNTAiIGZpbGw9IiNkNGVhZjciIHJ4PSIyIi8+PHJlY3QgeD0iOTY1IiB5PSIxMjUiIHdpZHRoPSI3MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2Q0ZWFmNyIgcng9IjIiLz4KICA8cmVjdCB4PSI0MDYiIHk9IjIwMCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZDRlYWY3IiByeD0iMiIvPjxyZWN0IHg9IjUxOCIgeT0iMjAwIiB3aWR0aD0iNzAiIGhlaWdodD0iNTAiIGZpbGw9IiNkNGVhZjciIHJ4PSIyIi8+PHJlY3QgeD0iNjI5IiB5PSIyMDAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2Q0ZWFmNyIgcng9IjIiLz48cmVjdCB4PSI3NDIiIHk9IjIwMCIgd2lkdGg9IjcwIiBoZWlnaHQ9IjUwIiBmaWxsPSIjZDRlYWY3IiByeD0iMiIvPjxyZWN0IHg9Ijg1NCIgeT0iMjAwIiB3aWR0aD0iNzAiIGhlaWdodD0iNTAiIGZpbGw9IiNkNGVhZjciIHJ4PSIyIi8+PHJlY3QgeD0iOTY1IiB5PSIyMDAiIHdpZHRoPSI3MCIgaGVpZ2h0PSI1MCIgZmlsbD0iI2Q0ZWFmNyIgcng9IjIiLz4KICA8IS0tIEZvdW50YWluIC0tPgogIDxlbGxpcHNlIGN4PSI3MDAiIGN5PSIzOTAiIHJ4PSIxMTIiIHJ5PSIyMCIgZmlsbD0iIzViOWJkNSIgb3BhY2l0eT0iMC43Ii8+CiAgPGVsbGlwc2UgY3g9IjcwMCIgY3k9IjM4MCIgcng9IjI4IiByeT0iMjUiIGZpbGw9IiM4N0NFRUIiIG9wYWNpdHk9IjAuOCIvPgogIDwhLS0gVHJlZXMgLS0+CiAgPGVsbGlwc2UgY3g9IjI1MiIgY3k9IjI3NSIgcng9Ijk4IiByeT0iNzUiIGZpbGw9IiMyZDZhMmQiLz4KICA8cmVjdCB4PSIyNDQiIHk9IjMyNSIgd2lkdGg9IjE0IiBoZWlnaHQ9IjUwIiBmaWxsPSIjNWEzYTFhIi8+CiAgPGVsbGlwc2UgY3g9IjExNDgiIGN5PSIyNzUiIHJ4PSI5OCIgcnk9Ijc1IiBmaWxsPSIjMmQ2YTJkIi8+CiAgPHJlY3QgeD0iMTE0MSIgeT0iMzI1IiB3aWR0aD0iMTQiIGhlaWdodD0iNTAiIGZpbGw9IiM1YTNhMWEiLz4KICA8IS0tIFBhdGggLS0+CiAgPHBvbHlnb24gcG9pbnRzPSI2MTYsMzQwIDc4NCwzNDAgODY4LDUwMCA1MzIsNTAwIiBmaWxsPSIjYzhiODlhIiBvcGFjaXR5PSIwLjYiLz4KICA8IS0tIEZTVSBsYWJlbCAtLT4KICA8dGV4dCB4PSI3MDAiIHk9IjQ2NSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iMzAiIGZpbGw9IndoaXRlIiBvcGFjaXR5PSIwLjkiIGZvbnQtd2VpZ2h0PSJib2xkIj5GbG9yaWRhIFN0YXRlIFVuaXZlcnNpdHk8L3RleHQ+Cjwvc3ZnPg==" alt="College campus building" style="object-position: center 50%;"/>
+    <div class="hero-overlay">
+      <h1>College Shouldn't Cost<br>Your Health</h1>
+      <p>Substance use on campus is serious — and most schools aren't doing enough about it. This project makes the case for real, student-centered education.</p>
+      <button class="hero-btn" onclick="showPage('about')">Learn More →</button>
+    </div>
+  </div>
+
+  <div class="stats-strip">
+    <div class="stat-block"><div class="stat-number">1 in 3</div><div class="stat-text">College students binge drink monthly</div></div>
+    <div class="stat-block"><div class="stat-number">80%</div><div class="stat-text">Feel pressure to use substances socially</div></div>
+    <div class="stat-block"><div class="stat-number">43%</div><div class="stat-text">Report anxiety linked to substance use</div></div>
+    <div class="stat-block"><div class="stat-number">60%</div><div class="stat-text">Say campus resources aren't enough</div></div>
+  </div>
+
+  <div class="content-wrap">
+    <div class="home-intro">
+      <div class="intro-card" onclick="showPage('problem')">
+        <span class="ic-icon">⚠️</span>
+        <h3>The Problem</h3>
+        <p>Substance use is normalized on campus — and the real consequences are serious. Grades, mental health, and safety are all at risk.</p>
+        <span class="ic-link">Read More →</span>
+      </div>
+      <div class="intro-card" onclick="showPage('fails')">
+        <span class="ic-icon">❌</span>
+        <h3>Why It Fails</h3>
+        <p>One-time videos, scare tactics, and punishments don't change behavior. Find out why the current system isn't working.</p>
+        <span class="ic-link">Read More →</span>
+      </div>
+      <div class="intro-card" onclick="showPage('solution')">
+        <span class="ic-icon">✅</span>
+        <h3>The Solutions</h3>
+        <p>Five evidence-backed strategies that actually work — from peer-led programs to harm reduction and mental health integration.</p>
+        <span class="ic-link">Read More →</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: ABOUT
+════════════════════════════════════════ -->
+<div id="page-about" class="page">
+
+  <div class="page-banner">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDE0MDAgNTAwIj4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiMyZDVhOGUiLz4KICA8cmVjdCB5PSIzNTAiIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzFhM2E1YyIvPgogIDxjaXJjbGUgY3g9IjIxMCIgY3k9IjI1MCIgcj0iOTAiIGZpbGw9IiMzYTdkYjgiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjQ0OCIgY3k9IjI1MCIgcj0iOTAiIGZpbGw9IiMzYTdkYjgiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjY4NiIgY3k9IjI1MCIgcj0iOTAiIGZpbGw9IiMzYTdkYjgiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjkyNCIgY3k9IjI1MCIgcj0iOTAiIGZpbGw9IiMzYTdkYjgiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjExNjIiIGN5PSIyNTAiIHI9IjkwIiBmaWxsPSIjM2E3ZGI4IiBvcGFjaXR5PSIwLjUiLz48Y2lyY2xlIGN4PSIxNDAwIiBjeT0iMjUwIiByPSI5MCIgZmlsbD0iIzNhN2RiOCIgb3BhY2l0eT0iMC41Ii8+CiAgPHRleHQgeD0iNzAwIiB5PSIyNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC45IiBmb250LXdlaWdodD0iYm9sZCI+QWJvdXQgVGhpcyBQcm9qZWN0PC90ZXh0Pgo8L3N2Zz4=" alt="Students discussing"/>
+    <div class="pb-text">
+      <h2>About This Project</h2>
+      <p>Who made this, why it was made, and what it's asking for.</p>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <div class="breadcrumb">Home &rsaquo; <span>About</span></div>
+
+    <div class="content-block" style="margin-top:20px;">
+      <div class="block-header">📋 About This Project</div>
+      <div class="block-body">
+        <div class="two-col">
+          <div>
+            <div class="section-sub">Why We're Here</div>
+            <div class="section-title">Bridging the Gap</div>
+            <p style="margin-top:1rem;">This project was created to address a growing concern on college campuses: the gap between how common substance use is and how little is actually done to address it in a meaningful way.</p>
+            <div class="callout">
+              <p>"What gets called 'just part of the experience' can turn into something way more serious — and students deserve better than a 10-minute online module."</p>
+            </div>
+            <p>Instead of punishments and scare tactics, this project pushes for education that actually speaks to students — meeting them where they are and helping them make smarter, safer decisions. No judgment, just real information and real support.</p>
+          </div>
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNzAwIDQwMCI+CiAgPHJlY3Qgd2lkdGg9IjcwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNlOGYwZmUiLz4KICA8cmVjdCB5PSIzMDAiIHdpZHRoPSI3MDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjYzVkNWU4Ii8+CiAgPCEtLSAzIGZpZ3VyZXMgc2l0dGluZyAtLT4KICAKICA8Y2lyY2xlIGN4PSIxNDAiIGN5PSIxMjAiIHI9IjQwIiBmaWxsPSIjNWEzZTFiIi8+CiAgPHJlY3QgeD0iODQiIHk9IjE2OCIgd2lkdGg9IjExMiIgaGVpZ2h0PSIxNDAiIHJ4PSI4IiBmaWxsPSIjM2E3ZDVjIi8+CiAgCiAgPGNpcmNsZSBjeD0iMzUwIiBjeT0iMTIwIiByPSI0MCIgZmlsbD0iIzhCNjkxNCIvPgogIDxyZWN0IHg9IjI5NCIgeT0iMTY4IiB3aWR0aD0iMTEyIiBoZWlnaHQ9IjE0MCIgcng9IjgiIGZpbGw9IiNjMDM5MmIiLz4KICAKICA8Y2lyY2xlIGN4PSI1NjAiIGN5PSIxMjAiIHI9IjQwIiBmaWxsPSIjNWEzZTFiIi8+CiAgPHJlY3QgeD0iNTA0IiB5PSIxNjgiIHdpZHRoPSIxMTIiIGhlaWdodD0iMTQwIiByeD0iOCIgZmlsbD0iIzJkNWE4ZSIvPgogIAogIDx0ZXh0IHg9IjM1MCIgeT0iMzY4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIyOCIgZmlsbD0iIzJkNWE4ZSIgZm9udC13ZWlnaHQ9ImJvbGQiPlN0dWRlbnRzIGluIERpc2N1c3Npb248L3RleHQ+Cjwvc3ZnPg==" alt="Students talking on campus"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-header">🎯 What This Project Is Calling For</div>
+      <div class="block-body">
+        <div class="two-col">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNzAwIDQwMCI+CiAgPHJlY3Qgd2lkdGg9IjcwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNlOGY1ZTkiLz4KICA8cmVjdCB5PSIzMDAiIHdpZHRoPSI3MDAiIGhlaWdodD0iMTAwIiBmaWxsPSIjYTVkNmE3Ii8+CiAgPCEtLSB3YWxraW5nIGZpZ3VyZXMgLS0+CiAgCiAgPGNpcmNsZSBjeD0iMTA1IiBjeT0iMTI4IiByPSIzNiIgZmlsbD0iIzVhM2UxYiIvPgogIDxyZWN0IHg9IjYzIiB5PSIxNzIiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjAiIHJ4PSI2IiBmaWxsPSIjM2E3ZDVjIi8+CiAgCiAgPGNpcmNsZSBjeD0iMjU5IiBjeT0iMTI4IiByPSIzNiIgZmlsbD0iIzhCNjkxNCIvPgogIDxyZWN0IHg9IjIxNyIgeT0iMTcyIiB3aWR0aD0iODQiIGhlaWdodD0iMTIwIiByeD0iNiIgZmlsbD0iIzFhM2E1YyIvPgogIAogIDxjaXJjbGUgY3g9IjQxMyIgY3k9IjEyOCIgcj0iMzYiIGZpbGw9IiM1YTNlMWIiLz4KICA8cmVjdCB4PSIzNzEiIHk9IjE3MiIgd2lkdGg9Ijg0IiBoZWlnaHQ9IjEyMCIgcng9IjYiIGZpbGw9IiM3YjFmYTIiLz4KICAKICA8Y2lyY2xlIGN4PSI1NjciIGN5PSIxMjgiIHI9IjM2IiBmaWxsPSIjOEI2OTE0Ii8+CiAgPHJlY3QgeD0iNTI1IiB5PSIxNzIiIHdpZHRoPSI4NCIgaGVpZ2h0PSIxMjAiIHJ4PSI2IiBmaWxsPSIjM2E3ZDVjIi8+CiAgCiAgPHRleHQgeD0iMzUwIiB5PSIzNjgiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjI4IiBmaWxsPSIjM2E3ZDVjIiBmb250LXdlaWdodD0iYm9sZCI+Q2FtcHVzIExpZmU8L3RleHQ+Cjwvc3ZnPg==" alt="Students on campus"/>
+          <div>
+            <div class="section-sub">The Goal</div>
+            <div class="section-title">Real Change</div>
+            <p style="margin-top:1rem;">This project argues that colleges must adopt comprehensive, ongoing, and student-centered substance use education programs — ones that prioritize prevention, awareness, and harm reduction over checkbox compliance.</p>
+            <p>True prevention doesn't come from a form you fill out during orientation. It comes from ongoing conversations, peer trust, and a campus culture that genuinely values student health and well-being.</p>
+            <div class="callout">
+              <p>"The goal isn't to scare students — it's to give them the knowledge and tools to take care of themselves and each other."</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: THE PROBLEM
+════════════════════════════════════════ -->
+<div id="page-problem" class="page">
+
+  <div class="page-banner">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDE0MDAgNTAwIj4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiMxYTFhMmUiLz4KICA8Y2lyY2xlIGN4PSIwIiBjeT0iMTUwIiByPSI2MCIgZmlsbD0iI2MwMzkyYiIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjE0MCIgY3k9IjIwMCIgcj0iNjAiIGZpbGw9IiNjMDM5MmIiIG9wYWNpdHk9IjAuMTUiLz48Y2lyY2xlIGN4PSIyODAiIGN5PSIyNTAiIHI9IjYwIiBmaWxsPSIjYzAzOTJiIiBvcGFjaXR5PSIwLjE1Ii8+PGNpcmNsZSBjeD0iNDIwIiBjeT0iMTUwIiByPSI2MCIgZmlsbD0iI2MwMzkyYiIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjU2MCIgY3k9IjIwMCIgcj0iNjAiIGZpbGw9IiNjMDM5MmIiIG9wYWNpdHk9IjAuMTUiLz48Y2lyY2xlIGN4PSI3MDAiIGN5PSIyNTAiIHI9IjYwIiBmaWxsPSIjYzAzOTJiIiBvcGFjaXR5PSIwLjE1Ii8+PGNpcmNsZSBjeD0iODQwIiBjeT0iMTUwIiByPSI2MCIgZmlsbD0iI2MwMzkyYiIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9Ijk4MCIgY3k9IjIwMCIgcj0iNjAiIGZpbGw9IiNjMDM5MmIiIG9wYWNpdHk9IjAuMTUiLz48Y2lyY2xlIGN4PSIxMTIwIiBjeT0iMjUwIiByPSI2MCIgZmlsbD0iI2MwMzkyYiIgb3BhY2l0eT0iMC4xNSIvPjxjaXJjbGUgY3g9IjEyNjAiIGN5PSIxNTAiIHI9IjYwIiBmaWxsPSIjYzAzOTJiIiBvcGFjaXR5PSIwLjE1Ii8+PGNpcmNsZSBjeD0iMTQwMCIgY3k9IjIwMCIgcj0iNjAiIGZpbGw9IiNjMDM5MmIiIG9wYWNpdHk9IjAuMTUiLz4KICA8dGV4dCB4PSI3MDAiIHk9IjI0MCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgZm9udC1mYW1pbHk9Ikdlb3JnaWEsc2VyaWYiIGZvbnQtc2l6ZT0iNjAiIGZpbGw9IndoaXRlIiBmb250LXdlaWdodD0iYm9sZCI+VGhlIFByb2JsZW08L3RleHQ+CiAgPHRleHQgeD0iNzAwIiB5PSIzNDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjM1IiBmaWxsPSIjZmY4YTgwIj5XaGF0JmFwb3M7cyByZWFsbHkgaGFwcGVuaW5nIG9uIGNhbXB1czwvdGV4dD4KPC9zdmc+" alt="Stressed student"/>
+    <div class="pb-text">
+      <h2>The Problem</h2>
+      <p>What's really happening on college campuses — and why it matters.</p>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <div class="breadcrumb">Home &rsaquo; <span>The Problem</span></div>
+
+    <div class="content-block" style="margin-top:20px;">
+      <div class="block-header">⚠️ Understanding the Issue</div>
+      <div class="block-body">
+        <div class="section-sub">The Reality</div>
+        <div class="section-title">This Isn't Just "Having Fun"</div>
+
+        <p style="margin-top:1rem;">Substance use among college students is not new, but it remains one of the most under-addressed health issues in higher education. Research consistently shows that a large portion of students engage in binge drinking and other high-risk behaviors — and what makes it worse is how <strong>normalized</strong> it has become.</p>
+
+        <p>Many students feel social pressure to participate. Those who say no often feel left out. And because so many people act like it's normal, the real risks get downplayed — students end up relying on peers for information instead of credible sources.</p>
+
+        <div class="img-row">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMzUwIiB2aWV3Qm94PSIwIDAgNTAwIDM1MCI+CiAgPHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIzNTAiIGZpbGw9IiNmZmY5ZjAiLz4KICA8cmVjdCB4PSI1MCIgeT0iNzAiIHdpZHRoPSI0MDAiIGhlaWdodD0iMTc1IiByeD0iNCIgZmlsbD0iI2Y1ZTZjOCIvPgogIDxjaXJjbGUgY3g9IjI1MCIgY3k9IjEwNSIgcj0iNDIiIGZpbGw9IiM4QjY5MTQiLz4KICA8cmVjdCB4PSIxNzUiIHk9IjE1NCIgd2lkdGg9IjE1MCIgaGVpZ2h0PSI5OCIgcng9IjQiIGZpbGw9IiMzYTdkNWMiLz4KICA8cmVjdCB4PSI3NSIgeT0iMTkyIiB3aWR0aD0iMzUwIiBoZWlnaHQ9IjI4IiByeD0iMiIgZmlsbD0iI2RkZCIvPgogIDx0ZXh0IHg9IjI1MCIgeT0iMzA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMSIgZmlsbD0iIzVhM2UxYiI+U3R1ZHlpbmcgVW5kZXIgUHJlc3N1cmU8L3RleHQ+Cjwvc3ZnPg==" alt="Stressed student studying"/>
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMzUwIiB2aWV3Qm94PSIwIDAgNTAwIDM1MCI+CiAgPHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIzNTAiIGZpbGw9IiNlOGVhZjYiLz4KICA8Y2lyY2xlIGN4PSIyNTAiIGN5PSIxNDciIHI9IjEwNSIgZmlsbD0iIzlmYThkYSIgb3BhY2l0eT0iMC40Ii8+CiAgPGNpcmNsZSBjeD0iMjUwIiBjeT0iMTIyIiByPSI0NSIgZmlsbD0iIzVjNmJjMCIvPgogIDxyZWN0IHg9IjE5MCIgeT0iMTc1IiB3aWR0aD0iMTIwIiBoZWlnaHQ9Ijg3IiByeD0iOCIgZmlsbD0iIzM5NDlhYiIvPgogIDx0ZXh0IHg9IjI1MCIgeT0iMzA4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMSIgZmlsbD0iIzFhMjM3ZSI+TWVudGFsIEhlYWx0aCBNYXR0ZXJzPC90ZXh0Pgo8L3N2Zz4=" alt="Student feeling overwhelmed"/>
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI1MDAiIGhlaWdodD0iMzUwIiB2aWV3Qm94PSIwIDAgNTAwIDM1MCI+CiAgPHJlY3Qgd2lkdGg9IjUwMCIgaGVpZ2h0PSIzNTAiIGZpbGw9IiNmY2U0ZWMiLz4KICA8Y2lyY2xlIGN4PSIyNTAiIGN5PSIxMzMiIHI9IjQ5IiBmaWxsPSIjYzYyODI4Ii8+CiAgPHJlY3QgeD0iMTgwIiB5PSIxODkiIHdpZHRoPSIxNDAiIGhlaWdodD0iOTgiIHJ4PSI4IiBmaWxsPSIjYjcxYzFjIi8+CiAgPGxpbmUgeDE9IjE1MCIgeTE9IjUyIiB4Mj0iMTYwIiB5Mj0iOTgiIHN0cm9rZT0iI2M2MjgyOCIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIwLjUiLz48bGluZSB4MT0iMjAwIiB5MT0iNTIiIHgyPSIyMTAiIHkyPSI5OCIgc3Ryb2tlPSIjYzYyODI4IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNSIvPjxsaW5lIHgxPSIyNTAiIHkxPSI1MiIgeDI9IjI2MCIgeTI9Ijk4IiBzdHJva2U9IiNjNjI4MjgiIHN0cm9rZS13aWR0aD0iMyIgb3BhY2l0eT0iMC41Ii8+PGxpbmUgeDE9IjMwMCIgeTE9IjUyIiB4Mj0iMzEwIiB5Mj0iOTgiIHN0cm9rZT0iI2M2MjgyOCIgc3Ryb2tlLXdpZHRoPSIzIiBvcGFjaXR5PSIwLjUiLz48bGluZSB4MT0iMzUwIiB5MT0iNTIiIHgyPSIzNjAiIHkyPSI5OCIgc3Ryb2tlPSIjYzYyODI4IiBzdHJva2Utd2lkdGg9IjMiIG9wYWNpdHk9IjAuNSIvPgogIDx0ZXh0IHg9IjI1MCIgeT0iMzE1IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzMSIgZmlsbD0iI2I3MWMxYyI+QW54aWV0eSAmYW1wOyBTdHJlc3M8L3RleHQ+Cjwvc3ZnPg==" alt="Student alone studying"/>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-block">
+      <div class="block-header">📋 What Actually Happens</div>
+      <div class="block-body">
+        <div class="section-sub">The Consequences</div>
+        <div class="section-title">The Real Costs</div>
+        <p style="margin-top:1rem;">When substance use goes unaddressed, the effects ripple across every part of a student's life:</p>
+
+        <ul class="con-list" style="margin-top:1rem;">
+          <li><span class="ico">📉</span><span><strong>Grades slip.</strong> It becomes harder to focus, show up to class, and keep up with coursework. Academic performance takes a measurable hit.</span></li>
+          <li><span class="ico">🚨</span><span><strong>Accidents happen.</strong> Impaired students are more likely to get hurt — sometimes seriously or permanently. Drunk falls, car accidents, and risky situations all increase.</span></li>
+          <li><span class="ico">😟</span><span><strong>Mental health gets worse.</strong> Anxiety and depression are both causes and consequences of heavy substance use. The two feed each other in a dangerous cycle.</span></li>
+          <li><span class="ico">🔁</span><span><strong>Dependency starts young.</strong> Patterns formed in college can become lifelong habits. Early substance use is one of the strongest predictors of long-term dependency.</span></li>
+          <li><span class="ico">😶</span><span><strong>Social exclusion is real.</strong> Students who choose not to use often feel left out of campus social life. The peer pressure to participate is intense and hard to resist.</span></li>
+        </ul>
+
+        <div class="callout" style="margin-top:1.5rem;">
+          <p>"Misinformation plays a huge role. Students often underestimate the risks and turn to peers for guidance rather than credible sources — creating a cycle that's hard to break."</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: WHY IT FAILS
+════════════════════════════════════════ -->
+<div id="page-fails" class="page">
+
+  <div class="page-banner">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDE0MDAgNTAwIj4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiMyMTIxMjEiLz4KICA8cmVjdCB4PSIxNDAiIHk9Ijc1IiB3aWR0aD0iMTEyMCIgaGVpZ2h0PSIyNzUiIHJ4PSI0IiBmaWxsPSIjMzMzIiBvcGFjaXR5PSIwLjgiLz4KICA8IS0tIFNjcmVlbi9wcmVzZW50YXRpb24gLS0+CiAgPHJlY3QgeD0iMjEwIiB5PSIxMDAiIHdpZHRoPSI5NzkiIGhlaWdodD0iMjAwIiByeD0iNCIgZmlsbD0iIzFhMjM3ZSIvPgogIDx0ZXh0IHg9IjcwMCIgeT0iMjIwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSI0NSIgZmlsbD0iI2ZmMTc0NCIgZm9udC13ZWlnaHQ9ImJvbGQiPuKdjCBUaGlzIEFwcHJvYWNoIEZhaWxzPC90ZXh0PgogIDx0ZXh0IHg9IjcwMCIgeT0iMzEwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBmb250LWZhbWlseT0iQXJpYWwsc2Fucy1zZXJpZiIgZm9udC1zaXplPSIzNSIgZmlsbD0iI2FhYSI+V2h5IGN1cnJlbnQgbWV0aG9kcyBkb24mYXBvczt0IHdvcms8L3RleHQ+Cjwvc3ZnPg==" alt="Classroom orientation"/>
+    <div class="pb-text">
+      <h2>Why It Fails</h2>
+      <p>Why most campus substance use programs don't actually work.</p>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <div class="breadcrumb">Home &rsaquo; <span>Why It Fails</span></div>
+
+    <div class="content-block" style="margin-top:20px;">
+      <div class="block-header">❌ The Current Approach</div>
+      <div class="block-body">
+        <div class="section-sub">What Schools Are Doing</div>
+        <div class="section-title">The Old Way Isn't Working</div>
+
+        <p style="margin-top:1rem;">Most universities try to handle substance use through a quick online video at orientation, a few modules, and strict disciplinary policies. These check administrative boxes — but research and common sense show they don't actually change behavior.</p>
+
+        <div class="two-col" style="margin:1.5rem 0;">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNzAwIDQwMCI+CiAgPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJjc2t5IiB4MT0iMCIgeTE9IjAiIHgyPSIwIiB5Mj0iMSI+PHN0b3Agb2Zmc2V0PSIwJSIgc3RvcC1jb2xvcj0iIzg3Q0VFQiIvPjxzdG9wIG9mZnNldD0iMTAwJSIgc3RvcC1jb2xvcj0iI2IwZDRlOCIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgogIDxyZWN0IHdpZHRoPSI3MDAiIGhlaWdodD0iNDAwIiBmaWxsPSJ1cmwoI2Nza3kpIi8+CiAgPHJlY3QgeT0iMjYwIiB3aWR0aD0iNzAwIiBoZWlnaHQ9IjE0MCIgZmlsbD0iIzRhN2M1OSIvPgogIDxyZWN0IHg9IjIxMCIgeT0iODAiIHdpZHRoPSIyODAiIGhlaWdodD0iMTgwIiBmaWxsPSIjOEI2OTE0Ii8+CiAgPHJlY3QgeD0iMjQ0IiB5PSI0MCIgd2lkdGg9IjU2IiBoZWlnaHQ9IjIyMCIgZmlsbD0iIzdhNWMwZiIvPgogIDxyZWN0IHg9IjM5OCIgeT0iNDAiIHdpZHRoPSI1NiIgaGVpZ2h0PSIyMjAiIGZpbGw9IiM3YTVjMGYiLz4KICA8ZWxsaXBzZSBjeD0iMTA1IiBjeT0iMjIwIiByeD0iNDIiIHJ5PSI4MCIgZmlsbD0iIzJkNmEyZCIvPgogIDxlbGxpcHNlIGN4PSI1OTUiIGN5PSIyMjAiIHJ4PSI0MiIgcnk9IjgwIiBmaWxsPSIjMmQ2YTJkIi8+CiAgPHRleHQgeD0iMzUwIiB5PSIzNTIiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjM2IiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiPkZTVSBDYW1wdXM8L3RleHQ+Cjwvc3ZnPg==" alt="College campus"/>
+          <div>
+            <p>The real problem is that these approaches treat substance use prevention as a box to check rather than a real issue to solve. Students see through it immediately — and the behavior continues.</p>
+            <div class="callout">
+              <p>"When messaging feels dramatic, preachy, or just out of touch, students tune it out completely — and nothing changes."</p>
+            </div>
+            <p>The result? A system that fails to meet students where they are, and leaves the most vulnerable students without any real support.</p>
+          </div>
+        </div>
+
+        <hr/>
+
+        <div class="three-cards">
+          <div class="card">
+            <span class="card-icon">🗓️</span>
+            <h3>One and Done Doesn't Work</h3>
+            <p>A single video at orientation is forgotten within weeks. Real behavioral change requires repeated, sustained conversations — not a one-time checkbox at the start of the year.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">😬</span>
+            <h3>Scare Tactics Backfire</h3>
+            <p>Exaggerated warnings make students distrust all of the information. When messaging feels unrealistic, they dismiss it entirely — even the parts that are accurate and important.</p>
+          </div>
+          <div class="card">
+            <span class="card-icon">⚖️</span>
+            <h3>Punishment ≠ Prevention</h3>
+            <p>Disciplinary rules only kick in after something already went wrong. They also make students afraid to ask for help — turning dangerous situations into even more dangerous ones.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: SOLUTIONS
+════════════════════════════════════════ -->
+<div id="page-solution" class="page">
+
+  <div class="page-banner">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDE0MDAgNTAwIj4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiMyZDVhOGUiLz4KICA8cmVjdCB5PSIzNTAiIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjE1MCIgZmlsbD0iIzFhM2E1YyIvPgogIDxjaXJjbGUgY3g9IjIxMCIgY3k9IjI1MCIgcj0iOTAiIGZpbGw9IiMzYTdkYjgiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjQ0OCIgY3k9IjI1MCIgcj0iOTAiIGZpbGw9IiMzYTdkYjgiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjY4NiIgY3k9IjI1MCIgcj0iOTAiIGZpbGw9IiMzYTdkYjgiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjkyNCIgY3k9IjI1MCIgcj0iOTAiIGZpbGw9IiMzYTdkYjgiIG9wYWNpdHk9IjAuNSIvPjxjaXJjbGUgY3g9IjExNjIiIGN5PSIyNTAiIHI9IjkwIiBmaWxsPSIjM2E3ZGI4IiBvcGFjaXR5PSIwLjUiLz48Y2lyY2xlIGN4PSIxNDAwIiBjeT0iMjUwIiByPSI5MCIgZmlsbD0iIzNhN2RiOCIgb3BhY2l0eT0iMC41Ii8+CiAgPHRleHQgeD0iNzAwIiB5PSIyNzUiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjUwIiBmaWxsPSJ3aGl0ZSIgb3BhY2l0eT0iMC45IiBmb250LXdlaWdodD0iYm9sZCI+QWJvdXQgVGhpcyBQcm9qZWN0PC90ZXh0Pgo8L3N2Zz4=" alt="Students collaborating"/>
+    <div class="pb-text">
+      <h2>The Solutions</h2>
+      <p>Five concrete things colleges can actually do to help students.</p>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <div class="breadcrumb">Home &rsaquo; <span>Solutions</span></div>
+
+    <div class="content-block" style="margin-top:20px;">
+      <div class="block-header">✅ A Better Approach</div>
+      <div class="block-body">
+        <div class="section-sub">What Actually Works</div>
+        <div class="section-title">5 Real Solutions</div>
+        <p style="margin-top:1rem;">Here are five concrete, research-backed strategies that colleges can put into practice to genuinely help students — not just protect themselves legally. These aren't radical ideas; they're proven approaches used successfully at other institutions.</p>
+
+        <div class="sol-img-row">
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNzAwIDQwMCI+CiAgPHJlY3Qgd2lkdGg9IjcwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNlMGYyZjEiLz4KICA8cmVjdCB5PSIyODgiIHdpZHRoPSI3MDAiIGhlaWdodD0iMTEyIiBmaWxsPSIjODBjYmM0Ii8+CiAgCiAgPGNpcmNsZSBjeD0iMTQwIiBjeT0iMTQwIiByPSI0MCIgZmlsbD0iIzVhM2UxYiIvPgogIDxyZWN0IHg9IjkxIiB5PSIxODgiIHdpZHRoPSI5OCIgaGVpZ2h0PSIxMTIiIHJ4PSI2IiBmaWxsPSIjMDA3OTZiIi8+CiAgCiAgPGNpcmNsZSBjeD0iMjgwIiBjeT0iMTQwIiByPSI0MCIgZmlsbD0iIzhCNjkxNCIvPgogIDxyZWN0IHg9IjIzMSIgeT0iMTg4IiB3aWR0aD0iOTgiIGhlaWdodD0iMTEyIiByeD0iNiIgZmlsbD0iIzE1NjVjMCIvPgogIAogIDxjaXJjbGUgY3g9IjQyMCIgY3k9IjE0MCIgcj0iNDAiIGZpbGw9IiM1YTNlMWIiLz4KICA8cmVjdCB4PSIzNzEiIHk9IjE4OCIgd2lkdGg9Ijk4IiBoZWlnaHQ9IjExMiIgcng9IjYiIGZpbGw9IiM2YTFiOWEiLz4KICAKICA8Y2lyY2xlIGN4PSI1NjAiIGN5PSIxNDAiIHI9IjQwIiBmaWxsPSIjOEI2OTE0Ii8+CiAgPHJlY3QgeD0iNTExIiB5PSIxODgiIHdpZHRoPSI5OCIgaGVpZ2h0PSIxMTIiIHJ4PSI2IiBmaWxsPSIjMDA3OTZiIi8+CiAgCiAgPHRleHQgeD0iMzUwIiB5PSIzNjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmaWxsPSIjMDA2OTVjIiBmb250LXdlaWdodD0iYm9sZCI+UGVlciBTdXBwb3J0IFByb2dyYW1zPC90ZXh0Pgo8L3N2Zz4=" alt="Peer group discussion"/>
+          <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI3MDAiIGhlaWdodD0iNDAwIiB2aWV3Qm94PSIwIDAgNzAwIDQwMCI+CiAgPHJlY3Qgd2lkdGg9IjcwMCIgaGVpZ2h0PSI0MDAiIGZpbGw9IiNlOGY1ZTkiLz4KICA8cmVjdCB5PSIyODgiIHdpZHRoPSI3MDAiIGhlaWdodD0iMTEyIiBmaWxsPSIjYTVkNmE3Ii8+CiAgCiAgPGNpcmNsZSBjeD0iMTc1IiBjeT0iMTI4IiByPSI0NCIgZmlsbD0iIzVhM2UxYiIvPgogIDxyZWN0IHg9IjEyNiIgeT0iMTgwIiB3aWR0aD0iOTgiIGhlaWdodD0iMTIwIiByeD0iNiIgZmlsbD0iIzM4OGUzYyIvPgogIAogIDxjaXJjbGUgY3g9IjM1MCIgY3k9IjEyOCIgcj0iNDQiIGZpbGw9IiM4QjY5MTQiLz4KICA8cmVjdCB4PSIzMDEiIHk9IjE4MCIgd2lkdGg9Ijk4IiBoZWlnaHQ9IjEyMCIgcng9IjYiIGZpbGw9IiMxOTc2ZDIiLz4KICAKICA8Y2lyY2xlIGN4PSI1MjUiIGN5PSIxMjgiIHI9IjQ0IiBmaWxsPSIjNWEzZTFiIi8+CiAgPHJlY3QgeD0iNDc2IiB5PSIxODAiIHdpZHRoPSI5OCIgaGVpZ2h0PSIxMjAiIHJ4PSI2IiBmaWxsPSIjMzg4ZTNjIi8+CiAgCiAgPHRleHQgeD0iMzUwIiB5PSIzNjQiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJBcmlhbCxzYW5zLXNlcmlmIiBmb250LXNpemU9IjMyIiBmaWxsPSIjMmU3ZDMyIiBmb250LXdlaWdodD0iYm9sZCI+V29ya2luZyBUb2dldGhlcjwvdGV4dD4KPC9zdmc+" alt="Students studying together"/>
+        </div>
+
+        <hr/>
+
+        <div class="sol-item">
+          <div class="sol-num">1</div>
+          <div class="sol-text">
+            <h3>Keep the Conversation Going All Year</h3>
+            <p>Don't just bring it up during orientation and never again. Schools should run workshops, events, and awareness campaigns throughout the full academic year — keeping the topic alive and relevant, not buried under everything else from day one.</p>
+          </div>
+        </div>
+
+        <div class="sol-item">
+          <div class="sol-num">2</div>
+          <div class="sol-text">
+            <h3>Let Students Lead</h3>
+            <p>Students listen to other students far more than they listen to administrators or faculty. Trained peer educators can lead honest, non-judgmental conversations that create space for real dialogue — something a pamphlet or lecture never could.</p>
+          </div>
+        </div>
+
+        <div class="sol-item">
+          <div class="sol-num">3</div>
+          <div class="sol-text">
+            <h3>Focus on Harm Reduction</h3>
+            <p>Not every student is going to abstain — and pretending they will doesn't help anyone. Harm reduction means teaching students how to be safer: what not to mix, how to look out for friends, how to recognize when someone needs help, and how to get it without fear of punishment.</p>
+          </div>
+        </div>
+
+        <div class="sol-item">
+          <div class="sol-num">4</div>
+          <div class="sol-text">
+            <h3>Connect It to Mental Health</h3>
+            <p>Substance use and mental health are deeply connected. Stress, anxiety, loneliness, and depression are huge drivers of risky behavior in college. Campuses need counseling that is accessible, affordable, and destigmatized — not just an online waitlist students give up on.</p>
+          </div>
+        </div>
+
+        <div class="sol-item">
+          <div class="sol-num">5</div>
+          <div class="sol-text">
+            <h3>Make It Actually Engaging</h3>
+            <p>Nobody retains information from a lecture they're half asleep in. Use real stories, open discussions, short videos, and student-created content. Make the education feel like it's for real people living real lives — because it is.</p>
+          </div>
+        </div>
+
+        <div class="callout" style="margin-top:1.5rem;">
+          <p>"The goal isn't to scare students — it's to give them the knowledge and tools to take care of themselves and each other."</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════
+     PAGE: REFERENCES
+════════════════════════════════════════ -->
+<div id="page-references" class="page">
+
+  <div class="page-banner">
+    <img src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNDAwIiBoZWlnaHQ9IjUwMCIgdmlld0JveD0iMCAwIDE0MDAgNTAwIj4KICA8cmVjdCB3aWR0aD0iMTQwMCIgaGVpZ2h0PSI1MDAiIGZpbGw9IiMxYTFhMmUiLz4KICA8IS0tIEJvb2tzaGVsdmVzIC0tPgogIDxyZWN0IHg9IjcwIiB5PSI1MCIgd2lkdGg9IjEyNjAiIGhlaWdodD0iMjAiIGZpbGw9IiM1YTNlMWIiIG9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjcwIiB5PSIxMjUiIHdpZHRoPSIxMjYwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjNWEzZTFiIiBvcGFjaXR5PSIwLjgiLz48cmVjdCB4PSI3MCIgeT0iMjAwIiB3aWR0aD0iMTI2MCIgaGVpZ2h0PSIyMCIgZmlsbD0iIzVhM2UxYiIgb3BhY2l0eT0iMC44Ii8+PHJlY3QgeD0iNzAiIHk9IjI3NCIgd2lkdGg9IjEyNjAiIGhlaWdodD0iMjAiIGZpbGw9IiM1YTNlMWIiIG9wYWNpdHk9IjAuOCIvPjxyZWN0IHg9IjcwIiB5PSIzNTAiIHdpZHRoPSIxMjYwIiBoZWlnaHQ9IjIwIiBmaWxsPSIjNWEzZTFiIiBvcGFjaXR5PSIwLjgiLz4KICA8cmVjdCB4PSI5OCIgeT0iNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNjMDM5MmIiLz48cmVjdCB4PSIxNTQiIHk9IjUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iMjEwIiB5PSI1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI3YWU2MCIvPjxyZWN0IHg9IjI2NiIgeT0iNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNmMzljMTIiLz48cmVjdCB4PSIzMjIiIHk9IjUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iMzc4IiB5PSI1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI5ODBiOSIvPjxyZWN0IHg9IjQzNCIgeT0iNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyN2FlNjAiLz48cmVjdCB4PSI0OTAiIHk9IjUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+PHJlY3QgeD0iNTQ2IiB5PSI1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2MwMzkyYiIvPjxyZWN0IHg9IjYwMiIgeT0iNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyOTgwYjkiLz48cmVjdCB4PSI2NTgiIHk9IjUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjdhZTYwIi8+PHJlY3QgeD0iNzE0IiB5PSI1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2YzOWMxMiIvPjxyZWN0IHg9Ijc3MCIgeT0iNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNjMDM5MmIiLz48cmVjdCB4PSI4MjYiIHk9IjUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iODgyIiB5PSI1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI3YWU2MCIvPjxyZWN0IHg9IjkzNyIgeT0iNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNmMzljMTIiLz48cmVjdCB4PSI5OTQiIHk9IjUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iMTA1MCIgeT0iNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyOTgwYjkiLz48cmVjdCB4PSIxMTA2IiB5PSI1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI3YWU2MCIvPjxyZWN0IHg9IjExNjIiIHk9IjUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+PHJlY3QgeD0iOTgiIHk9IjEyNSIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI5ODBiOSIvPjxyZWN0IHg9IjE1NCIgeT0iMTI1IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjdhZTYwIi8+PHJlY3QgeD0iMjEwIiB5PSIxMjUiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNmMzljMTIiLz48cmVjdCB4PSIyNjYiIHk9IjEyNSIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2MwMzkyYiIvPjxyZWN0IHg9IjMyMiIgeT0iMTI1IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iMzc4IiB5PSIxMjUiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyN2FlNjAiLz48cmVjdCB4PSI0MzQiIHk9IjEyNSIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2YzOWMxMiIvPjxyZWN0IHg9IjQ5MCIgeT0iMTI1IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iNTQ2IiB5PSIxMjUiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyOTgwYjkiLz48cmVjdCB4PSI2MDIiIHk9IjEyNSIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI3YWU2MCIvPjxyZWN0IHg9IjY1OCIgeT0iMTI1IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+PHJlY3QgeD0iNzE0IiB5PSIxMjUiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNjMDM5MmIiLz48cmVjdCB4PSI3NzAiIHk9IjEyNSIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI5ODBiOSIvPjxyZWN0IHg9IjgyNiIgeT0iMTI1IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjdhZTYwIi8+PHJlY3QgeD0iODgyIiB5PSIxMjUiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNmMzljMTIiLz48cmVjdCB4PSI5MzciIHk9IjEyNSIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2MwMzkyYiIvPjxyZWN0IHg9Ijk5NCIgeT0iMTI1IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iMTA1MCIgeT0iMTI1IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjdhZTYwIi8+PHJlY3QgeD0iMTEwNiIgeT0iMTI1IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+PHJlY3QgeD0iMTE2MiIgeT0iMTI1IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iOTgiIHk9IjIwMCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI3YWU2MCIvPjxyZWN0IHg9IjE1NCIgeT0iMjAwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+PHJlY3QgeD0iMjEwIiB5PSIyMDAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNjMDM5MmIiLz48cmVjdCB4PSIyNjYiIHk9IjIwMCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI5ODBiOSIvPjxyZWN0IHg9IjMyMiIgeT0iMjAwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjdhZTYwIi8+PHJlY3QgeD0iMzc4IiB5PSIyMDAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNmMzljMTIiLz48cmVjdCB4PSI0MzQiIHk9IjIwMCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2MwMzkyYiIvPjxyZWN0IHg9IjQ5MCIgeT0iMjAwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iNTQ2IiB5PSIyMDAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyN2FlNjAiLz48cmVjdCB4PSI2MDIiIHk9IjIwMCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2YzOWMxMiIvPjxyZWN0IHg9IjY1OCIgeT0iMjAwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iNzE0IiB5PSIyMDAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyOTgwYjkiLz48cmVjdCB4PSI3NzAiIHk9IjIwMCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI3YWU2MCIvPjxyZWN0IHg9IjgyNiIgeT0iMjAwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+PHJlY3QgeD0iODgyIiB5PSIyMDAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNjMDM5MmIiLz48cmVjdCB4PSI5MzciIHk9IjIwMCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI5ODBiOSIvPjxyZWN0IHg9Ijk5NCIgeT0iMjAwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjdhZTYwIi8+PHJlY3QgeD0iMTA1MCIgeT0iMjAwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+PHJlY3QgeD0iMTEwNiIgeT0iMjAwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iMTE2MiIgeT0iMjAwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iOTgiIHk9IjI3NCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2YzOWMxMiIvPjxyZWN0IHg9IjE1NCIgeT0iMjc0IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iMjEwIiB5PSIyNzQiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyOTgwYjkiLz48cmVjdCB4PSIyNjYiIHk9IjI3NCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI3YWU2MCIvPjxyZWN0IHg9IjMyMiIgeT0iMjc0IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+PHJlY3QgeD0iMzc4IiB5PSIyNzQiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNjMDM5MmIiLz48cmVjdCB4PSI0MzQiIHk9IjI3NCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI5ODBiOSIvPjxyZWN0IHg9IjQ5MCIgeT0iMjc0IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjdhZTYwIi8+PHJlY3QgeD0iNTQ2IiB5PSIyNzQiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNmMzljMTIiLz48cmVjdCB4PSI2MDIiIHk9IjI3NCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2MwMzkyYiIvPjxyZWN0IHg9IjY1OCIgeT0iMjc0IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iNzE0IiB5PSIyNzQiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyN2FlNjAiLz48cmVjdCB4PSI3NzAiIHk9IjI3NCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2YzOWMxMiIvPjxyZWN0IHg9IjgyNiIgeT0iMjc0IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iODgyIiB5PSIyNzQiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyOTgwYjkiLz48cmVjdCB4PSI5MzciIHk9IjI3NCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI3YWU2MCIvPjxyZWN0IHg9Ijk5NCIgeT0iMjc0IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+PHJlY3QgeD0iMTA1MCIgeT0iMjc0IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iMTEwNiIgeT0iMjc0IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iMTE2MiIgeT0iMjc0IiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjdhZTYwIi8+PHJlY3QgeD0iOTgiIHk9IjM1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2MwMzkyYiIvPjxyZWN0IHg9IjE1NCIgeT0iMzUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iMjEwIiB5PSIzNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyN2FlNjAiLz48cmVjdCB4PSIyNjYiIHk9IjM1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2YzOWMxMiIvPjxyZWN0IHg9IjMyMiIgeT0iMzUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iMzc4IiB5PSIzNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyOTgwYjkiLz48cmVjdCB4PSI0MzQiIHk9IjM1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI3YWU2MCIvPjxyZWN0IHg9IjQ5MCIgeT0iMzUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+PHJlY3QgeD0iNTQ2IiB5PSIzNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNjMDM5MmIiLz48cmVjdCB4PSI2MDIiIHk9IjM1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iIzI5ODBiOSIvPjxyZWN0IHg9IjY1OCIgeT0iMzUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjdhZTYwIi8+PHJlY3QgeD0iNzE0IiB5PSIzNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiNmMzljMTIiLz48cmVjdCB4PSI3NzAiIHk9IjM1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2MwMzkyYiIvPjxyZWN0IHg9IjgyNiIgeT0iMzUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iODgyIiB5PSIzNTAiIHdpZHRoPSIzNSIgaGVpZ2h0PSI3NSIgcng9IjEiIGZpbGw9IiMyN2FlNjAiLz48cmVjdCB4PSI5MzciIHk9IjM1MCIgd2lkdGg9IjM1IiBoZWlnaHQ9Ijc1IiByeD0iMSIgZmlsbD0iI2YzOWMxMiIvPjxyZWN0IHg9Ijk5NCIgeT0iMzUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjYzAzOTJiIi8+PHJlY3QgeD0iMTA1MCIgeT0iMzUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjk4MGI5Ii8+PHJlY3QgeD0iMTEwNiIgeT0iMzUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjMjdhZTYwIi8+PHJlY3QgeD0iMTE2MiIgeT0iMzUwIiB3aWR0aD0iMzUiIGhlaWdodD0iNzUiIHJ4PSIxIiBmaWxsPSIjZjM5YzEyIi8+CiAgPHRleHQgeD0iNzAwIiB5PSI0NDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGZvbnQtZmFtaWx5PSJHZW9yZ2lhLHNlcmlmIiBmb250LXNpemU9IjQwIiBmaWxsPSJ3aGl0ZSIgZm9udC13ZWlnaHQ9ImJvbGQiPlJlZmVyZW5jZXMgJmFtcDsgU291cmNlczwvdGV4dD4KPC9zdmc+" alt="Library books"/>
+    <div class="pb-text">
+      <h2>References</h2>
+      <p>All sources cited on this site, in APA format.</p>
+    </div>
+  </div>
+
+  <div class="content-wrap">
+    <div class="breadcrumb">Home &rsaquo; <span>References</span></div>
+
+    <div class="content-block" style="margin-top:20px;">
+      <div class="block-header">📚 Works Cited</div>
+      <div class="block-body">
+        <div class="section-sub">Sources Used</div>
+        <div class="section-title">References</div>
+        <p style="margin-top:1rem; margin-bottom:1.5rem;">All sources below follow APA format and were used to support the claims and statistics presented throughout this website.</p>
+
+        <ul class="ref-list">
+          <li>National Institute on Alcohol Abuse and Alcoholism (NIAAA). (2023). <em>College drinking.</em> U.S. Department of Health and Human Services. <a href="https://www.niaaa.nih.gov/publications/brochures-and-fact-sheets/college-drinking" target="_blank">niaaa.nih.gov/college-drinking</a></li>
+          <li>Substance Abuse and Mental Health Services Administration (SAMHSA). (2022). <em>Key substance use and mental health indicators in the United States: Results from the 2021 National Survey on Drug Use and Health.</em> <a href="https://www.samhsa.gov/data/report/2021-nsduh-annual-national-report" target="_blank">samhsa.gov/data/2021-nsduh</a></li>
+          <li>Hingson, R. W., Zha, W., &amp; Weitzman, E. R. (2009). Magnitude of and trends in alcohol-related mortality and morbidity among U.S. college students ages 18–24, 1998–2005. <em>Journal of Studies on Alcohol and Drugs, Supplement, 16,</em> 12–20.</li>
+          <li>Larimer, M. E., &amp; Cronce, J. M. (2007). Identification, prevention, and treatment revisited: Individual-focused college drinking prevention strategies 1999–2006. <em>Addictive Behaviors, 32</em>(11), 2439–2468.</li>
+          <li>Dimeff, L. A., Baer, J. S., Kivlahan, D. R., &amp; Marlatt, G. A. (1999). <em>Brief Alcohol Screening and Intervention for College Students (BASICS): A harm reduction approach.</em> Guilford Press.</li>
+          <li>American College Health Association (ACHA). (2023). <em>National College Health Assessment III: Reference Group Executive Summary Spring 2023.</em> <a href="https://www.acha.org/NCHA/ACHA-NCHA_Data" target="_blank">acha.org/NCHA</a></li>
+          <li>Wechsler, H., &amp; Nelson, T. F. (2008). What we have learned from the Harvard School of Public Health College Alcohol Study. <em>Journal of Studies on Alcohol and Drugs, 69</em>(4), 481–490.</li>
+          <li>Perkins, H. W. (2002). Social norms and the prevention of alcohol misuse in collegiate contexts. <em>Journal of Studies on Alcohol, Supplement, 14,</em> 164–172.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- FOOTER (always visible) -->
+<footer>
+  <strong>College Shouldn't Cost Your Health</strong><br>
+  Campus Substance Use Education Advocacy Project<br>
+  <span style="color:#555; font-size:0.75rem;">Created for academic purposes &nbsp;|&nbsp; All images via Unsplash</span>
+</footer>
+
+<script>
+  function showPage(name) {
+    // Hide all pages
+    document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+    // Show target
+    document.getElementById('page-' + name).classList.add('active');
+    // Update nav active state
+    document.querySelectorAll('.nav-links a').forEach(a => {
+      a.classList.toggle('active', a.dataset.page === name);
+    });
+    // Scroll to top
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+</script>
+
+</body>
+</html>
